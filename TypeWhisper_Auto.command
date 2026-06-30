@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Thư mục chứa code của bạn
-PROJECT_DIR="/Users/keira/Documents/GitHub/Projects/TypeWhisper-Nhi"
+# Thư mục chứa code (tự động nhận diện)
+PROJECT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 
 clear
 echo "=========================================================="
