@@ -113,16 +113,24 @@ venv\Scripts\python proxy.py
 
 Bạn có thể cấu hình để chỉ với **1 tổ hợp phím tắt**, hệ thống sẽ tự động quét file ghi âm mới nhất trong máy Mac, gọi API dịch băng, gọi AI tóm tắt cuộc họp và xuất thẳng vào Obsidian.
 
-### Cấu hình đường dẫn Obsidian
-Mở file `auto_transcribe.py` và chỉnh sửa biến đường dẫn ở đầu file:
+### Bước 1: Cấu hình thư mục Obsidian của bạn
+Bạn chỉ cần mở tệp [auto_transcribe.py](file:///Users/keira/Documents/GitHub/Projects/TypeWhisper-Nhi/auto_transcribe.py) bằng bất kỳ trình chỉnh sửa văn bản nào (như TextEdit) và sửa đường dẫn Obsidian của bạn ở đầu file:
 ```python
+# Sửa đường dẫn tới Obsidian Vault của bạn
 OBSIDIAN_VAULT_DIR = "/đường_dẫn_tới_thư_mục_Obsidian_của_bạn"
 ```
 
-### Thiết lập Hotkey toàn hệ thống (macOS Shortcuts)
+### Bước 2: Cách vận hành quy trình tự động hóa
+
+#### Cách A: Chạy thủ công nhanh (Double-click)
+* Bạn chỉ cần vào thư mục dự án và **Double-click vào tệp `TypeWhisper_Auto.command`**.
+* Một cửa sổ Terminal sẽ tự động mở lên, xử lý file ghi âm mới nhất của bạn và tự động đóng lại sau khi hoàn thành.
+
+#### Cách B: Thiết lập Phím tắt toàn hệ thống (macOS Shortcuts)
+Để có thể bấm phím tắt khi đang làm việc ở bất kỳ ứng dụng nào:
 1. Mở ứng dụng **Phím tắt (Shortcuts)** mặc định của macOS.
 2. Tạo một phím tắt mới tên là `TypeWhisper Auto`.
-3. Kéo hành động **`Run AppleScript` (Chạy kịch bản AppleScript)** vào thiết kế và dán đoạn mã sau (thay thế đường dẫn thư mục dự án của bạn):
+3. Kéo hành động **`Run AppleScript` (Chạy kịch bản AppleScript)** vào thiết kế và dán đoạn mã sau (nhớ thay thế đường dẫn thư mục dự án của bạn):
    ```applescript
    on run {input, parameters}
        tell application "Terminal"
@@ -132,8 +140,8 @@ OBSIDIAN_VAULT_DIR = "/đường_dẫn_tới_thư_mục_Obsidian_của_bạn"
        return input
    end run
    ```
-4. Tại cột bên hợp (tab Details), chọn **Add Keyboard Shortcut (Thêm phím tắt bàn phím)** và nhấn tổ hợp phím bạn muốn sử dụng.
-5. **Cấp quyền**: Vào *Cài đặt hệ thống* > *Quyền riêng tư & Bảo mật* > *Truy cập ổ đĩa đầy đủ*, kích hoạt bật xanh cho **Terminal**.
+4. Tại cột bên phải (tab Details), chọn **Add Keyboard Shortcut (Thêm phím tắt bàn phím)** và nhấn tổ hợp phím bạn muốn sử dụng.
+5. **Cấp quyền**: Vào *Cài đặt hệ thống* > *Quyền riêng tư & Bảo mật* > *Truy cập ổ đĩa đầy đủ (Full Disk Access)*, kích hoạt bật xanh cho **Terminal**.
 
 ---
 
