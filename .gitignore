@@ -1,0 +1,30 @@
+# Python virtual environment
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local Models (very large binary files, several GBs)
+models/
+models-gpu/
+
+# Sensitive API Keys & Local Session Data
+api_key.txt
+last_used_models.json
+processed_files.json
+*.log
+
+# Temporary audio files used in testing/processing
+*.wav
+*.m4a
+*.mp3
+*.caf
+
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Local test outputs
+test_silent_diar.wav
